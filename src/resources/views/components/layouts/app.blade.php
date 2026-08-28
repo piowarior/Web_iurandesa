@@ -262,13 +262,13 @@
     $jenisIuranAktif = JenisIuran::latest()->first();
 
     // Ambil data pembayaran berdasarkan id jenis iuran
-    $pembayaran = Pembayaran::where('id_jenis_iuran', $jenisIuranAktif->id)->get();
+    $pembayaran = $jenisIuranAktif ? Pembayaran::where('id_jenis_iuran', $jenisIuranAktif->id)->get() : collect();
     @endphp
 
     <section id="iuran" class="services section">
     <div class="container section-title" data-aos="fade-up">
         <h2>Daftar Jenis Iuran</h2>
-        <p>{{ $jenisIuranAktif->nama_iuran }} — Rp{{ number_format($jenisIuranAktif->nominal, 0, ',', '.') }} / {{ $jenisIuranAktif->periode }}</p>
+        <p>{{ $jenisIuranAktif?->nama_iuran ?? 'Belum ada data iuran' }} {{ $jenisIuranAktif ? '— Rp' . number_format($jenisIuranAktif->nominal, 0, ',', '.') . ' / ' . $jenisIuranAktif->periode : '' }}</p>
     </div>
 
     <div class="container" data-aos="fade-up" data-aos-delay="100">

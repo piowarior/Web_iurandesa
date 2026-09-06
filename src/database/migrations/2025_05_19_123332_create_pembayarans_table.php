@@ -13,12 +13,13 @@ return new class extends Migration
     {
         Schema::create('pembayaran', function (Blueprint $table) {
             $table->id();
-            $table->string('nama_warga', 100);
-            $table->foreignId('id_jenis_iuran')->constrained('jenis_iuran')->onDelete('cascade');
-            $table->decimal('jumlah', 10, 2);
+            $table->foreignId('tagihan_id')
+                ->constrained('tagihans')
+                ->nullOnDelete();
             $table->date('tanggal_bayar');
+            $table->string('metode' 100);
             $table->string('bukti_pembayaran');
-            $table->enum('status', ['Lunas', 'Belum']);
+            $table->bool('terverivikasi');
             $table->timestamps();
         });
     }

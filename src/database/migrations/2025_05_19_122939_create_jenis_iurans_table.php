@@ -13,9 +13,14 @@ return new class extends Migration
     {
         Schema::create('jenis_iuran', function (Blueprint $table) {
             $table->id();
-            $table->string('nama_iuran', 100);
-            $table->decimal('nominal', 10, 2);
-            $table->string('periode', 50);
+            $table->foreignId('create_by')
+                ->constrained('users')
+                ->nullOnDelete();
+            
+            $table->string('name', 255);
+            $table->string('nominal', 100);
+            $table->date('priode');
+            $table->enum('status',['aktif','tidak aktif'])->default('tidak aktif')
             $table->timestamps();
         });
     }

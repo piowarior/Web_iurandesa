@@ -12,14 +12,21 @@ class JenisIuran extends Model
     protected $table = 'jenis_iuran';
 
     protected $fillable = [
-        'nama_iuran',
+        'create_by',
+        'name',
         'nominal',
         'periode',
+        'status',
     ];
 
-     // Relasi ke pembayaran (one to many)
+    public function user()
+    {
+        return $this->belongTo(User::class);
+    }
+
+
     public function pembayarans()
     {
-        return $this->hasMany(Pembayaran::class, 'id_jenis_iuran');
+        return $this->hasMany(Pembayaran::class);
     }
 }

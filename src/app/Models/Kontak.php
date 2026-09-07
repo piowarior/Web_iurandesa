@@ -12,8 +12,15 @@ class Kontak extends Model
     protected $table = 'kontak';
 
     protected $fillable = [
+        'user_id',
         'nama',
         'nomor_wa',
         'link_kontak',
+        'status',
     ];
+
+    public function user()
+    {
+        return $this->belongTo(User::class);
+    }
 }

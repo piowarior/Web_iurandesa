@@ -13,8 +13,12 @@ return new class extends Migration
     {
         Schema::create('tagihans', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('jenis_iuran_id');
-            $table->foreignId('warga_id');
+            $table->foreignId('jenis_iuran_id')
+                ->constrained('jenis_iuran')
+                ->cascadeOnDelete();
+            $table->foreignId('warga_id')
+                ->constrained('users')
+                ->cascadeOnDelete();
             $table->string('nominal', 100);
             $table->string('bulan', 100);
             $table->string('tahun', 100);

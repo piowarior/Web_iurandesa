@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('pengeluarans', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('jenis_iuran_id');
+            $table->foreignId('jenis_iuran_id')
+                ->nullable()
+                ->constrained('jenis_iuran')
+                ->nullOnDelete();
             $table->string('deskripsi', 255);
             $table->string('nominal', 255);
             $table->date('tanggal');

@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\JenisIuran;
+
 
 class Pembayaran extends Model
 {
@@ -13,17 +13,17 @@ class Pembayaran extends Model
     protected $table = 'pembayaran';
 
     protected $fillable = [
-        'nama_warga',
-        'id_jenis_iuran',
-        'jumlah',
+        'tagihan_id',
         'tanggal_bayar',
+        'metode',
         'bukti_pembayaran',
-        'status',
+        'terverifikasi',
     ];
 
     // Relasi ke jenis iuran (many to one)
-    public function jenisIuran()
+    public function tagihan()
     {
-        return $this->belongsTo(JenisIuran::class, 'id_jenis_iuran');
+        return $this->belongTo(Tagihan::class);
     }
+
 }

@@ -66,4 +66,25 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
     {
         return true;
     }
+
+    public function jenisiuran()
+    {
+        return $this->hasMany(JenisIuran::class);
+    }
+
+    public function kontak()
+    {
+        return $this->hasMany(Kontak::class);
+    }
+
+    public function profilwarga()
+    {
+        return $this->hasOne(ProfileWarga::class);
+    }
+
+    public function tagihan()
+    {
+        return $this->hasMany(Tagihan::class);
+    }
+
 }

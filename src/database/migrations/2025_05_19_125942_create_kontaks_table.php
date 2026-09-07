@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('kontak', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id');
+            $table->foreignId('user_id')
+                ->nullable()
+                ->constrained('users')
+                ->nullOnDelete();
             $table->string('nama', 100);
             $table->string('nomor_wa', 20);
             $table->string('link_kontak', 255);

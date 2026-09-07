@@ -14,10 +14,10 @@ return new class extends Migration
         Schema::create('profile_wargas', function (Blueprint $table) {
             $table->id();
             $table->foreignId('warga_id')
+                ->nullable()
                 ->constrained('users')
                 ->nullOnDelete();
-
-            $table->smalinteger('nik');
+            $table->string('nik', 100);
             $table->string('nama', 255);
             $table->string('rt', 30);
             $table->string('rw', 30);

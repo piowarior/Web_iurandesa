@@ -14,12 +14,13 @@ return new class extends Migration
         Schema::create('pembayaran', function (Blueprint $table) {
             $table->id();
             $table->foreignId('tagihan_id')
+                ->nullable()
                 ->constrained('tagihans')
                 ->nullOnDelete();
             $table->date('tanggal_bayar');
-            $table->string('metode' 100);
+            $table->string('metode', 100);
             $table->string('bukti_pembayaran');
-            $table->bool('terverivikasi');
+            $table->boolean('terverifikasi');
             $table->timestamps();
         });
     }

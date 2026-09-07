@@ -15,7 +15,7 @@ class JenisIuran extends Model
         'create_by',
         'name',
         'nominal',
-        'periode',
+        'priode',
         'status',
     ];
 
@@ -24,9 +24,15 @@ class JenisIuran extends Model
         return $this->belongTo(User::class);
     }
 
-
-    public function pembayarans()
+    public function pengeluaran()
     {
-        return $this->hasMany(Pembayaran::class);
+        return $this->hasMany(Pengeluaran::class);
     }
+
+    public function tagihan()
+    {
+        return $this->hasMany(Tagihan::class);
+    }
+
+
 }

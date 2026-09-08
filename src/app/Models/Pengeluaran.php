@@ -9,7 +9,7 @@ class Pengeluaran extends Model
 {
     use HasFactory;
 
-    protected $table = "pengeluaran"
+    protected $table = "pengeluaran";
 
     protected $fillable = [
         'jenis_iuran_id',
@@ -21,6 +21,6 @@ class Pengeluaran extends Model
 
     public function jenisIuran()
     {
-        return $this->belongTo(JenisIuran::class)
+        return $this->belongTo(JenisIuran::class);
     }
 }

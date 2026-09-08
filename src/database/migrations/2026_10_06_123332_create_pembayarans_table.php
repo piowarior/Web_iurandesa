@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('tagihan_id')
                 ->nullable()
-                ->constrained('tagihans')
+                ->constrained('tagihan')
                 ->nullOnDelete();
             $table->date('tanggal_bayar');
             $table->string('metode', 100);

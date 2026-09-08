@@ -18,19 +18,19 @@ class Tagihan extends Model
         'bulan',
         'tahun',
         'status',
-    ]
+    ];
 
     public function jenisiuran()
     {
-        return $this->belongTo(JenisIuran::class)
+        return $this->belongTo(JenisIuran::class);
     }
 
     public function warga()
     {
-        return $this->belongTo(User::class)
+        return $this->belongTo(User::class);
     }
 
-     public function pembayaran()
+    public function pembayaran()
     {
         return $this->hasOne(Pembayaran::class);
     }
